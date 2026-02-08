@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shell="using:MediatRPad.Avalonia.Shell"
+        xmlns:idc="using:Dock.Avalonia.Controls"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="MediatRPad.Avalonia.Shell.ShellView"
+        x:DataType="shell:ShellViewModel"
+        Title="{Binding Title}"
+        Width="1024" Height="768">
+    
+    <Design.DataContext>
+        <shell:ShellViewModel/>
+    </Design.DataContext>
+    
+    <DockPanel>
+        <!-- Menu Bar -->
+        <Menu DockPanel.Dock="Top" ItemsSource="{Binding Menus}">
+            <Menu.ItemTemplate>
+                <DataTemplate>
+                    <MenuItem Header="{Binding Text}" ItemsSource="{Binding Items}">
+                        <MenuItem.ItemTemplate>
+                            <DataTemplate>
+                                <MenuItem Header="{Binding Text}" 
+                                          Command="{Binding Command}"
+                                          InputGesture="{Binding KeyboardShortcut}"/>
+                            </DataTemplate>
+                        </MenuItem.ItemTemplate>
+                    </MenuItem>
+                </DataTemplate>
+            </Menu.ItemTemplate>
+        </Menu>
+        
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom" 
+                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                Padding="8,4">
+            <TextBlock Text="{Binding StatusText}"/>
+        </Border>
+        
+        <!-- Main Dock Area -->
+        <idc:DockControl Layout="{Binding Layout}"/>
+    </DockPanel>
+</Window>
+
