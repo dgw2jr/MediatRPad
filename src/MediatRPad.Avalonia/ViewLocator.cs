@@ -1,9 +1,9 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Dock.Model.Core;
 
 namespace MediatRPad.Avalonia;
 
@@ -15,23 +15,19 @@ namespace MediatRPad.Avalonia;
     Url = "https://docs.avaloniaui.net/docs/concepts/view-locator")]
 public class ViewLocator : IDataTemplate
 {
+    private static readonly Assembly CurrentAssembly = typeof(ViewLocator).Assembly;
+    
     public Control? Build(object? param)
     {
         if (param is null)
             return null;
         
         var name = param.GetType().FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
-        var type = Type.GetType(name);
+        var type = CurrentAssembly.GetType(name);
 
         if (type != null)
         {
             return (Control)Activator.CreateInstance(type)!;
-        }
-        
-        // For Dock models, return a simple text block
-        if (param is IDockable dockable)
-        {
-            return new TextBlock { Text = dockable.Title ?? "Untitled" };
         }
         
         return new TextBlock { Text = "Not Found: " + name };
@@ -39,6 +35,6 @@ public class ViewLocator : IDataTemplate
 
     public bool Match(object? data)
     {
-        return data is ObservableObject || data is IDockable;
+        return data is ObservableObject;
     }
 }

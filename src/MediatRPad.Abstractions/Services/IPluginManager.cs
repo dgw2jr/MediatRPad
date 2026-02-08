@@ -49,27 +49,27 @@ public class PluginInfo
     /// <summary>
     /// Unique identifier for the plugin.
     /// </summary>
-    public required string Id { get; init; }
+    public required string Id { get; set; }
 
     /// <summary>
     /// Display name of the plugin.
     /// </summary>
-    public required string Name { get; init; }
+    public required string Name { get; set; }
 
     /// <summary>
     /// Description of the plugin.
     /// </summary>
-    public required string Description { get; init; }
+    public required string Description { get; set; }
 
     /// <summary>
     /// Version of the plugin.
     /// </summary>
-    public required Version Version { get; init; }
+    public required Version Version { get; set; }
 
     /// <summary>
     /// Path to the plugin assembly.
     /// </summary>
-    public required string AssemblyPath { get; init; }
+    public required string AssemblyPath { get; set; }
 
     /// <summary>
     /// Whether the plugin is currently enabled.

@@ -68,6 +68,25 @@ public class CoreMenuContributionProvider
             "Alt+F4");
 
         yield return CreateMenuContribution(
+            MenuNames.Edit,
+            "Settings",
+            EditMenuItemOrder.Settings,
+            new OpenSettingsMessage(),
+            "Ctrl+,");
+
+        yield return CreateMenuContribution(
+            MenuNames.View,
+            "Output",
+            ViewMenuItemOrder.Output,
+            new TogglePanelMessage { PanelId = "Output" });
+
+        yield return CreateMenuContribution(
+            MenuNames.View,
+            "Reset Layout",
+            ViewMenuItemOrder.ResetLayout,
+            new ResetLayoutMessage());
+
+        yield return CreateMenuContribution(
             MenuNames.Help,
             "About",
             HelpMenuItemOrder.About,

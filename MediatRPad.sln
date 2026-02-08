@@ -15,6 +15,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediatRPad.Core", "src\Medi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediatRPad.Avalonia", "src\MediatRPad.Avalonia\MediatRPad.Avalonia.csproj", "{4F41C226-EC5C-4FFD-B518-BDF0FCDBF01E}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "examples", "examples", "{B36A84DF-456D-A817-6EDD-3EC3E7F6E11F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediatRPad.Plugin.Example", "examples\MediatRPad.Plugin.Example\MediatRPad.Plugin.Example.csproj", "{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -85,6 +89,18 @@ Global
 		{4F41C226-EC5C-4FFD-B518-BDF0FCDBF01E}.Release|x64.Build.0 = Release|Any CPU
 		{4F41C226-EC5C-4FFD-B518-BDF0FCDBF01E}.Release|x86.ActiveCfg = Release|Any CPU
 		{4F41C226-EC5C-4FFD-B518-BDF0FCDBF01E}.Release|x86.Build.0 = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|x64.Build.0 = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Debug|x86.Build.0 = Debug|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|x64.ActiveCfg = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|x64.Build.0 = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|x86.ActiveCfg = Release|Any CPU
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -93,6 +109,7 @@ Global
 		{4C5DA18F-E33F-46D4-971E-5BCD723155B8} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{26E0F52B-ACA7-463E-B6F1-EAF60C3525FD} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{4F41C226-EC5C-4FFD-B518-BDF0FCDBF01E} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{C9B2763C-6660-40AF-9AD8-D3135FEFA8D0} = {B36A84DF-456D-A817-6EDD-3EC3E7F6E11F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3D76DD8C-1C74-4887-BE8C-204B139E8426}

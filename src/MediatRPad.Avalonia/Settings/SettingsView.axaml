@@ -1,0 +1,216 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:settings="using:MediatRPad.Avalonia.Settings"
+        mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="500"
+        x:Class="MediatRPad.Avalonia.Settings.SettingsView"
+        x:DataType="settings:SettingsViewModel"
+        Title="Settings"
+        Width="700" Height="500"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        MinWidth="500"
+        MinHeight="400">
+    
+    <Window.Resources>
+        <settings:StringEqualsConverter x:Key="EqualToGeneralConverter" CompareValue="General"/>
+        <settings:StringEqualsConverter x:Key="EqualToAppearanceConverter" CompareValue="Appearance"/>
+        <settings:StringEqualsConverter x:Key="EqualToPluginsConverter" CompareValue="Plugins"/>
+        <settings:StringEqualsConverter x:Key="EqualToLayoutConverter" CompareValue="Layout"/>
+    </Window.Resources>
+    
+    <Grid RowDefinitions="*,Auto">
+        <!-- Main Content -->
+        <Grid Grid.Row="0" ColumnDefinitions="180,*">
+            <!-- Left: Section List -->
+            <Border Grid.Column="0" 
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                    Padding="8">
+                <ListBox ItemsSource="{Binding Sections}"
+                         SelectedItem="{Binding SelectedSection}"
+                         Background="Transparent"
+                         BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" 
+                                       Padding="8,6"
+                                       FontSize="14"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+            
+            <!-- Right: Section Content -->
+            <ScrollViewer Grid.Column="1" Padding="16">
+                <Panel>
+                    <!-- General Section -->
+                    <StackPanel IsVisible="{Binding SelectedSection, Converter={StaticResource EqualToGeneralConverter}}">
+                        <TextBlock Text="General Settings" 
+                                   FontSize="20" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,16"/>
+                        <TextBlock Text="General application settings."
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Margin="0,0,0,16"/>
+                        
+                        <StackPanel Spacing="8">
+                            <CheckBox Content="Show welcome screen on startup"/>
+                            <CheckBox Content="Remember last opened file"/>
+                            <CheckBox Content="Auto-save on exit"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Appearance Section -->
+                    <StackPanel IsVisible="{Binding SelectedSection, Converter={StaticResource EqualToAppearanceConverter}}">
+                        <TextBlock Text="Appearance" 
+                                   FontSize="20" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,16"/>
+                        <TextBlock Text="Customize the look and feel."
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Margin="0,0,0,16"/>
+                        
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="Theme:" VerticalAlignment="Center" Width="100"/>
+                                <ComboBox Width="150">
+                                    <ComboBoxItem Content="System Default" IsSelected="True"/>
+                                    <ComboBoxItem Content="Light"/>
+                                    <ComboBoxItem Content="Dark"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="Font Size:" VerticalAlignment="Center" Width="100"/>
+                                <ComboBox Width="150">
+                                    <ComboBoxItem Content="Small"/>
+                                    <ComboBoxItem Content="Medium" IsSelected="True"/>
+                                    <ComboBoxItem Content="Large"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Plugins Section -->
+                    <StackPanel IsVisible="{Binding SelectedSection, Converter={StaticResource EqualToPluginsConverter}}">
+                        <TextBlock Text="Plugins" 
+                                   FontSize="20" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,16"/>
+                        <TextBlock Text="Manage installed plugins."
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Margin="0,0,0,16"/>
+                        
+                        <!-- Plugin List -->
+                        <Border BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                MinHeight="200"
+                                MaxHeight="300">
+                            <ScrollViewer>
+                                <ItemsControl ItemsSource="{Binding Plugins}" Padding="4">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="settings:PluginItemViewModel">
+                                            <Border Padding="12,8"
+                                                    Margin="0,2"
+                                                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+                                                    CornerRadius="4">
+                                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                                    <!-- Enable Toggle -->
+                                                    <ToggleSwitch Grid.Column="0" 
+                                                                  IsChecked="{Binding IsEnabled}"
+                                                                  VerticalAlignment="Center"
+                                                                  Margin="0,0,12,0"
+                                                                  OnContent=""
+                                                                  OffContent=""/>
+                                                    
+                                                    <!-- Plugin Info -->
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="{Binding Name}" 
+                                                                       FontWeight="SemiBold"/>
+                                                            <TextBlock Text="{Binding Version, StringFormat='v{0}'}"
+                                                                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                                                       FontSize="12"
+                                                                       VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Description}"
+                                                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                                                   FontSize="12"
+                                                                   TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding ErrorMessage}"
+                                                                   IsVisible="{Binding HasError}"
+                                                                   Foreground="Red"
+                                                                   FontSize="12"/>
+                                                    </StackPanel>
+                                                    
+                                                    <!-- Settings Button -->
+                                                    <Button Grid.Column="2"
+                                                            Content="Settings"
+                                                            Command="{Binding OpenSettingsCommand}"
+                                                            VerticalAlignment="Center"
+                                                            Padding="12,6"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                        
+                        <!-- Plugin Actions -->
+                        <StackPanel Orientation="Horizontal" 
+                                    Spacing="8" 
+                                    Margin="0,12,0,0">
+                            <Button Content="Open Plugins Folder"
+                                    Command="{Binding OpenPluginsFolderCommand}"/>
+                            <Button Content="Refresh"
+                                    Command="{Binding RefreshPluginsCommand}"/>
+                        </StackPanel>
+                        
+                        <TextBlock Text="{Binding Plugins.Count, StringFormat='{}{0} plugin(s) installed'}"
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Margin="0,8,0,0"
+                                   FontSize="12"/>
+                    </StackPanel>
+                    
+                    <!-- Layout Section -->
+                    <StackPanel IsVisible="{Binding SelectedSection, Converter={StaticResource EqualToLayoutConverter}}">
+                        <TextBlock Text="Layout" 
+                                   FontSize="20" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,16"/>
+                        <TextBlock Text="Configure panel layout and docking."
+                                   Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Margin="0,0,0,16"/>
+                        
+                        <StackPanel Spacing="8">
+                            <CheckBox Content="Remember window position"/>
+                            <CheckBox Content="Remember panel layout" IsChecked="True"/>
+                            <Button Content="Reset Layout to Default" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Panel>
+            </ScrollViewer>
+        </Grid>
+        
+        <!-- Bottom: Action Buttons -->
+        <Border Grid.Row="1" 
+                Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+                Padding="16,12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Grid.Column="0"
+                        Content="Reset Defaults"
+                        Command="{Binding ResetToDefaultsCommand}"
+                        HorizontalAlignment="Left"/>
+                
+                <Button Grid.Column="1"
+                        Content="Close"
+                        IsCancel="True"
+                        Click="OnCloseClick"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+
+

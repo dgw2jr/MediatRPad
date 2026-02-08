@@ -2,10 +2,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="MediatRPad.Avalonia.App"
              xmlns:local="using:MediatRPad.Avalonia"
+             xmlns:documents="using:MediatRPad.Avalonia.Documents"
+             xmlns:panels="using:MediatRPad.Avalonia.Panels"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
     <Application.DataTemplates>
+        <DataTemplate DataType="{x:Type documents:DocumentEditorViewModel}">
+            <documents:DocumentEditorView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type panels:OutputPanelViewModel}">
+            <panels:OutputPanelView/>
+        </DataTemplate>
         <local:ViewLocator/>
     </Application.DataTemplates>
   

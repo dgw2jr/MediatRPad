@@ -2,11 +2,13 @@
 
 > **Date**: February 7, 2026  
 > **Target Framework**: .NET 10 with Avalonia UI  
-> **Key Libraries**: [Dock](https://github.com/wieslawsoltes/Dock), MediatR, Autofac, ReactiveUI
+> **Key Libraries**: MediatR, Autofac, CommunityToolkit.Mvvm
 
 ## Overview
 
-Introduce a fully isolated plugin system using `AssemblyLoadContext` with shared dependency resolution, dockable panel layout using the Dock library, persisted user layout, and a settings panel for plugin management.
+Introduce a fully isolated plugin system using `AssemblyLoadContext` with shared dependency resolution, simple Grid-based panel layout with splitters, and a settings panel for plugin management.
+
+> **Note**: The Dock library was initially planned but abandoned due to DataTemplate rendering issues. A simpler Grid-based layout with `GridSplitter` is used instead.
 
 ---
 
@@ -31,10 +33,11 @@ Introduce a fully isolated plugin system using `AssemblyLoadContext` with shared
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
 | Plugin Isolation | Full `AssemblyLoadContext` | Enables hot-reload/unloading of plugins |
-| Layout Persistence | JSON file save | User preferences preserved across sessions |
-| Docking Library | [Dock](https://github.com/wieslawsoltes/Dock) | MIT licensed, Avalonia-native, feature-rich |
+| Layout Persistence | Simplified (not implemented) | Grid layout doesn't require complex persistence |
+| Layout Approach | Grid with GridSplitter | Simple, reliable, no external dependencies |
 | Dependency Resolution | Shared from host | Avoid duplicate assemblies, reduce memory |
 | Plugin Management | Settings panel UI | User-friendly enable/disable with configuration |
+| MVVM Toolkit | CommunityToolkit.Mvvm | Source generators, no ReactiveUI complexity |
 
 ---
 
@@ -62,23 +65,23 @@ Create isolated yet efficient plugin loading:
 - Plugin assemblies only load their unique dependencies into their own context
 - `IPluginManager` with `LoadPlugin()`, `UnloadPlugin()`, `EnablePlugin()`, `DisablePlugin()`, `IReadOnlyList<PluginInfo> Plugins`
 
-### Step 3: Integrate Dock Library for Layout
+### Step 3: Create Grid-Based Layout
 
-Add [Dock](https://github.com/wieslawsoltes/Dock) NuGet package:
+Use simple Avalonia Grid layout:
 
-- Create `ShellViewModel : RootDock` as the main layout container
-- Define `ILayoutService` that builds docking structure from `IPanelContribution` instances
-- Map `DockRegion` to Dock's `IToolDock` (side panels) and `IDocumentDock` (center tabs)
-- Default layout: center=document editor, bottom=output/status panel
+- `ShellView` uses `DockPanel` for menu/status and `Grid` for main content
+- `GridSplitter` between document editor and output panel
+- `ShellViewModel` exposes `DocumentEditor` and `OutputPanel` properties directly
+- Default layout: top 75% = document editor, bottom 25% = output panel
 
-### Step 4: Persist Layout to User Settings
+### Step 4: Layout Persistence (Simplified)
 
-Implement layout save/restore:
+Layout persistence is simplified with Grid-based approach:
 
-- Serialize `IDock` state to JSON using Dock's `DockSerializer`
-- Save to `%APPDATA%/MediatRPad/layout.json` (Windows) or `~/.config/MediatRPad/` (Linux/macOS)
-- `ILayoutPersistence` with `SaveLayout()`, `LoadLayout()`, `ResetToDefault()`
-- Auto-save on `ApplicationClosingNotification`; restore on startup
+- `ILayoutPersistence` interface defined but minimally implemented
+- Grid splitter position could be persisted in future
+- `ILayoutService` provides stub implementations for panel operations
+- Focus on plugin and settings persistence instead
 
 ### Step 5: Refactor Notification Handlers to Use Abstractions
 
@@ -266,15 +269,24 @@ MediatRPad/
 | Phase | Focus | Key Deliverables | Status |
 |-------|-------|------------------|--------|
 | 1 | Foundation | `MediatRPad.Abstractions`, `MediatRPad.Core` with refactored handlers using interfaces | ✅ Complete |
-| 2 | Avalonia Shell | Basic `MediatRPad.Avalonia` with Dock integration, document editor, status bar | ✅ Complete |
-| 3 | Layout Persistence | `ILayoutService`, `ILayoutPersistence`, JSON save/restore | ⏳ Pending |
-| 4 | Plugin System | `PluginLoadContext`, `PluginManager`, `SharedAssemblyRegistry`, example plugin | ⏳ Pending |
-| 5 | Settings UI | Settings panel with plugin management, per-plugin configuration | ⏳ Pending |
-| 6 | Polish | Dynamic menus, lifecycle notifications, hot-reload testing | ⏳ Pending |
+| 2 | Avalonia Shell | Basic `MediatRPad.Avalonia` with Grid layout, document editor, status bar | ✅ Complete |
+| 3 | Layout | Simple Grid-based layout with splitter (Dock library abandoned) | ✅ Complete |
+| 4 | Plugin System | `PluginLoadContext`, `PluginManager`, `SharedAssemblyRegistry`, example plugin | ✅ Complete |
+| 5 | Settings UI | Settings panel with plugin management, per-plugin configuration | ✅ Complete |
+| 6 | Polish | Dynamic menus, lifecycle notifications, menu rebuilding on plugin change | ✅ Complete |
+
+### Notes on Phase 3 Change
+
+The Dock library ([wieslawsoltes/Dock](https://github.com/wieslawsoltes/Dock)) was initially integrated but abandoned due to:
+- DataTemplate rendering issues - views weren't being matched to view models
+- Complex control creation requirements that didn't align with standard Avalonia patterns
+- Excessive complexity for simple document editor + output panel layout
+
+The replacement Grid-based layout is simpler and works reliably.
 
 ---
 
-## ReactiveUI Integration Notes
+## CommunityToolkit.Mvvm Integration Notes
 
 The current Windows Forms code uses `EventHandler` for menu clicks:
 
@@ -289,10 +301,10 @@ public class ButtonConfiguration
 }
 ```
 
-In Avalonia with ReactiveUI, this becomes:
+In Avalonia with CommunityToolkit.Mvvm, this becomes:
 
 ```csharp
-// New approach (Avalonia + ReactiveUI)
+// New approach (Avalonia + CommunityToolkit.Mvvm)
 public class MenuItemViewModel
 {
     public string Text { get; set; }

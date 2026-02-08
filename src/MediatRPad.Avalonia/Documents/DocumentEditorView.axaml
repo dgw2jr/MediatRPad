@@ -15,8 +15,6 @@
              FontFamily="Consolas, Menlo, monospace"
              FontSize="14"
              Padding="8"
-             BorderThickness="0"
-             HorizontalAlignment="Stretch"
-             VerticalAlignment="Stretch"/>
+             BorderThickness="0"/>
 </UserControl>
 

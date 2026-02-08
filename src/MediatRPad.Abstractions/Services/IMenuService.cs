@@ -1,3 +1,4 @@
+using Avalonia.Input;
 using MediatRPad.Abstractions.Contributions;
 
 namespace MediatRPad.Abstractions.Services;
@@ -75,9 +76,16 @@ public class MenuItemViewModel
     public int Order { get; init; }
 
     /// <summary>
-    /// Optional keyboard shortcut.
+    /// Optional keyboard shortcut string (e.g., "Ctrl+O").
     /// </summary>
     public string? KeyboardShortcut { get; init; }
+
+    /// <summary>
+    /// Parsed keyboard gesture for Avalonia binding.
+    /// </summary>
+    public KeyGesture? InputGesture => KeyboardShortcut != null 
+        ? KeyGesture.Parse(KeyboardShortcut) 
+        : null;
 
     /// <summary>
     /// Optional icon key.

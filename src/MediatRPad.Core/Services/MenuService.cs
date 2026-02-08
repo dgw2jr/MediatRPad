@@ -42,6 +42,7 @@ public class MenuService : IMenuService
 
     public void Rebuild()
     {
+        _contributions.Clear();
         _cachedMenus = null;
     }
 

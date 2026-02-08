@@ -43,3 +43,25 @@ public static class HelpMenuItemOrder
     public const int About = 1000;
 }
 
+/// <summary>
+/// Constants for standard menu item orders within the Edit menu.
+/// </summary>
+public static class EditMenuItemOrder
+{
+    public const int Undo = 0;
+    public const int Redo = 10;
+    public const int Cut = 100;
+    public const int Copy = 110;
+    public const int Paste = 120;
+    public const int Settings = 1000;
+}
+
+/// <summary>
+/// Constants for standard menu item orders within the View menu.
+/// </summary>
+public static class ViewMenuItemOrder
+{
+    public const int Output = 0;
+    public const int ResetLayout = 1000;
+}
+
